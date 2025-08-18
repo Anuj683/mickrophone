@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Microphone Animation with Speech</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow: hidden;
+      background: radial-gradient(circle, #3b0e68 0%, #1a084e 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .mic {
+      position: relative;
+    }
+
+    .mic::before,
+    .mic::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      border-radius: 50%;
+    }
+
+    .mic::before {
+      width: 25rem;
+      height: 25rem;
+      background-color: #1a044e;
+      box-shadow: 0 0 20px 20px #1c084f;
+    }
+
+    .mic::after {
+      width: 15rem;
+      height: 15rem;
+      background-color: #2f1e5f;
+      animation: circle-size 0.8s linear infinite alternate;
+    }
+
+    .mic-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(5);
+      width: 16px;
+      height: 12px;
+      border-bottom-left-radius: 120px;
+      border-bottom-right-radius: 120px;
+      border: 2px solid white;
+      border-top: 0;
+      margin-top: 20px;
+      z-index: 3;
+      background-color: transparent;
+      cursor: pointer;
+    }
+
+    .mic-icon::before {
+      content: "";
+      position: absolute;
+      border: 2px solid white;
+      width: 8px;
+      height: 18px;
+      left: 50%;
+      top: -10px;
+      border-radius: 4px;
+      transform: translate(-50%, 0);
+      background-color: white;
+    }
+
+    .mic-icon::after {
+      content: "";
+      position: absolute;
+      width: 2px;
+      height: 5px;
+      top: calc(100% + 1px);
+      left: 50%;
+      transform: translate(-50%, 0);
+      background-color: #fff;
+    }
+
+    .mic-shadow {
+      width: 25rem;
+      height: 25rem;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      border-radius: 50%;
+      z-index: 1;
+      box-shadow:
+        10px -55px 30px 15px #823ca6,
+        24px -10px 47px 10px #aab3d2,
+        -21px -25px 97px 10px #5acee3,
+        51px 5px 17px 10px #1b7d8f,
+        3px 2px 77px 10px #f30bf5;
+      animation: shadow-rotate 1.5s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes circle-size {
+      from {
+        width: 15rem;
+        height: 15rem;
+      }
+      to {
+        width: 18rem;
+        height: 18rem;
+      }
+    }
+
+    @keyframes shadow-rotate {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+      to {
+        transform: translate(-50%, -50%) rotate(360deg);
+      }
+    }
+
+    .listening::after {
+      animation: pulse 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      from {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      to {
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mic" id="mic">
+    <i class="mic-icon" id="micIcon"></i>
+    <div class="mic-shadow"></div>
+  </div>
+
+  <script>
+    const mic = document.getElementById('mic');
+    const micIcon = document.getElementById('micIcon');
+
+    let isListening = false;
+
+    micIcon.addEventListener('click', () => {
+      isListening = !isListening;
+      mic.classList.toggle('listening', isListening);
+
+      if (isListening) {
+        console.log("Microphone is now listening...");
+        speak("How can I help you today?");
+      } else {
+        console.log("Microphone stopped.");
+      }
+    });
+
+    function speak(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      window.speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
